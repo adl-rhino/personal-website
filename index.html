@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阿迪拉 · Adila — 个人网站</title>
+    <style>
+        /* ========== CSS Variables ========== */
+        :root {
+            --bg: #ffffff;
+            --bg-alt: #f7f8fa;
+            --text: #1a1a2e;
+            --text-secondary: #555;
+            --text-muted: #888;
+            --accent: #3b5998;
+            --accent-light: #e8edf5;
+            --border: #e0e4ea;
+            --shadow: 0 1px 4px rgba(0,0,0,.06);
+            --radius: 8px;
+            --max-width: 860px;
+            --nav-height: 60px;
+            --font: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            --transition: 0.25s ease;
+        }
+
+        /* ========== Reset & Base ========== */
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        html{scroll-behavior:smooth;scroll-padding-top:var(--nav-height)}
+        body{
+            font-family:var(--font);
+            color:var(--text);
+            background:var(--bg);
+            line-height:1.7;
+            font-size:15px;
+            -webkit-font-smoothing:antialiased;
+        }
+        a{color:var(--accent);text-decoration:none;transition:color var(--transition)}
+        a:hover{color:#1a3a6e}
+        ul{list-style:none}
+        img{max-width:100%;display:block}
+
+        /* ========== Navigation ========== */
+        .nav{
+            position:fixed;top:0;left:0;right:0;z-index:100;
+            height:var(--nav-height);
+            background:transparent;
+            border-bottom:1px solid transparent;
+            display:flex;align-items:center;justify-content:center;
+            transition:all .4s ease;
+        }
+        .nav.scrolled{
+            background:rgba(255,255,255,.92);
+            backdrop-filter:blur(10px);
+            -webkit-backdrop-filter:blur(10px);
+            border-bottom:1px solid var(--border);
+        }
+        .nav-inner{
+            width:100%;max-width:var(--max-width);
+            display:flex;align-items:center;justify-content:space-between;
+            padding:0 24px;
+        }
+        .nav-logo{
+            font-weight:700;font-size:17px;
+            color:#fff;white-space:nowrap;
+            transition:color .4s ease;
+        }
+        .nav.scrolled .nav-logo{color:var(--text)}
+        .nav-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+        .nav-links a{
+            font-size:13px;color:rgba(255,255,255,.8);
+            padding:6px 12px;border-radius:20px;
+            transition:all var(--transition);
+        }
+        .nav.scrolled .nav-links a{color:var(--text-secondary)}
+        .nav-links a:hover,.nav-links a.active{
+            color:#fff;background:rgba(255,255,255,.15);
+        }
+        .nav.scrolled .nav-links a:hover,
+        .nav.scrolled .nav-links a.active{
+            color:var(--accent);background:var(--accent-light);
+        }
+        .lang-btn{
+            font-size:12px;font-weight:600;
+            padding:5px 14px;border-radius:20px;
+            border:1.5px solid rgba(255,255,255,.6);
+            background:transparent;color:rgba(255,255,255,.9);
+            cursor:pointer;transition:all .4s ease;
+            white-space:nowrap;margin-left:4px;
+        }
+        .nav.scrolled .lang-btn{
+            border-color:var(--accent);color:var(--accent);
+        }
+        .lang-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+        .nav.scrolled .lang-btn:hover{background:var(--accent);color:#fff}
+        .mobile-menu-btn{
+            display:none;background:none;border:none;
+            font-size:22px;cursor:pointer;
+            color:#fff;padding:4px 8px;
+            transition:color .4s ease;
+        }
+        .nav.scrolled .mobile-menu-btn{color:var(--text)}
+
+        /* ========== Cover / Splash ========== */
+        .cover{
+            position:relative;
+            width:100%;min-height:100vh;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;
+            overflow:hidden;
+            background-color:#1a1f2e;
+            background-image:
+                linear-gradient(160deg, rgba(10,15,30,.92) 0%, rgba(20,30,55,.88) 40%, rgba(40,50,70,.92) 100%);
+            padding:100px 24px 60px;
+            gap:40px;
+        }
+        /* Subtle geometric line decoration — architecture feel */
+        .cover::before{
+            content:'';
+            position:absolute;
+            top:4%;left:4%;right:4%;bottom:4%;
+            border:1px solid rgba(255,255,255,.06);
+            pointer-events:none;
+        }
+        .cover::after{
+            content:'';
+            position:absolute;
+            top:0;left:50%;
+            width:1px;height:100%;
+            background:linear-gradient(to bottom,
+                transparent 0%,
+                rgba(255,255,255,.04) 30%,
+                rgba(255,255,255,.04) 70%,
+                transparent 100%);
+            pointer-events:none;
+        }
+        .cover-inner{
+            position:relative;z-index:2;
+            text-align:center;color:#fff;
+            padding:0 24px;
+        }
+        .cover-greeting{
+            font-size:13px;font-weight:400;letter-spacing:4px;
+            text-transform:uppercase;opacity:.65;
+            margin-bottom:24px;
+        }
+        .cover-name{
+            font-size:clamp(40px,7vw,72px);
+            font-weight:300;letter-spacing:3px;
+            line-height:1.15;margin-bottom:16px;
+        }
+        .cover-name strong{font-weight:700}
+        .cover-divider{
+            width:60px;height:2px;
+            background:rgba(255,255,255,.45);
+            margin:0 auto 20px;
+        }
+        .cover-title{
+            font-size:clamp(14px,2vw,17px);
+            font-weight:300;opacity:.8;
+            letter-spacing:2px;
+            margin-bottom:6px;
+        }
+        .cover-sub{
+            font-size:13px;opacity:.55;
+            letter-spacing:1.5px;
+        }
+
+        /* ── Cover photo row ── */
+        .cover-photos{
+            position:relative;z-index:2;
+            display:flex;align-items:center;justify-content:center;
+            gap:clamp(12px,3vw,32px);
+            flex-wrap:wrap;
+        }
+        .cover-photos img{
+            width:clamp(140px,18vw,220px);
+            height:auto;
+            aspect-ratio:3/4;
+            object-fit:cover;
+            border-radius:4px;
+            border:2px solid rgba(255,255,255,.15);
+            box-shadow:0 8px 32px rgba(0,0,0,.35);
+            transition:transform .4s ease, border-color .4s ease;
+        }
+        .cover-photos img:hover{
+            transform:translateY(-6px);
+            border-color:rgba(255,255,255,.4);
+        }
+
+        /* ── Scroll indicator ── */
+        .scroll-indicator{
+            position:absolute;bottom:36px;left:50%;z-index:2;
+            transform:translateX(-50%);
+            display:flex;flex-direction:column;align-items:center;
+            gap:8px;cursor:pointer;
+            color:rgba(255,255,255,.5);
+            transition:color .3s ease;
+        }
+        .scroll-indicator:hover{color:rgba(255,255,255,.85)}
+        .scroll-indicator span{
+            font-size:10px;letter-spacing:3px;text-transform:uppercase;
+        }
+        .scroll-line{
+            width:1px;height:36px;
+            background:rgba(255,255,255,.3);
+            position:relative;overflow:hidden;
+        }
+        .scroll-line::after{
+            content:'';
+            position:absolute;top:-100%;left:0;width:100%;height:100%;
+            background:rgba(255,255,255,.8);
+            animation:scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse{
+            0%{top:-100%} 50%{top:100%} 100%{top:100%}
+        }
+
+        /* ========== Sections ========== */
+        .section{padding:72px 24px}
+        .section-alt{background:var(--bg-alt)}
+        .container{max-width:var(--max-width);margin:0 auto}
+
+        /* ── Inline section photos ── */
+        .section-photo{
+            float:right;
+            width:clamp(160px,22vw,260px);
+            margin:0 0 20px 28px;
+            border-radius:6px;
+            box-shadow:0 4px 20px rgba(0,0,0,.1);
+        }
+        .section-photo.left{
+            float:left;
+            margin:0 28px 20px 0;
+        }
+        @media (max-width:640px){
+            .section-photo{
+                float:none;display:block;
+                width:100%;max-width:300px;
+                margin:0 auto 20px;
+            }
+        }
+
+        /* ── Section body: two-column layout ── */
+        .section-body{
+            display:grid;
+            grid-template-columns:1fr auto;
+            gap:24px;
+            align-items:start;
+        }
+        @media (max-width:640px){
+            .section-body{
+                grid-template-columns:1fr;
+            }
+        }
+
+        /* ── Section photo sidebar ── */
+        .section-photos{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:6px;
+            width:clamp(110px,15vw,160px);
+            flex-shrink:0;
+        }
+        .section-photos img{
+            width:100%;
+            height:auto;
+            aspect-ratio:4/3;
+            object-fit:cover;
+            border-radius:4px;
+            box-shadow:0 1px 6px rgba(0,0,0,.08);
+            transition:transform .25s ease;
+        }
+        .section-photos img:hover{
+            transform:translateY(-2px);
+        }
+        @media (max-width:640px){
+            .section-photos{
+                grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
+                width:100%;
+                order:-1;
+            }
+        }
+
+        .section-title{
+            font-size:13px;font-weight:700;text-transform:uppercase;
+            letter-spacing:2.5px;color:var(--accent);margin-bottom:32px;
+            position:relative;padding-bottom:12px;
+        }
+        .section-title::after{
+            content:'';position:absolute;bottom:0;left:0;
+            width:36px;height:3px;background:var(--accent);border-radius:2px;
+        }
+
+        /* ========== About ========== */
+        .about-text{font-size:15px;color:var(--text-secondary);max-width:640px;line-height:1.9}
+
+        /* ========== Timeline (Education / Experience / Activities) ========== */
+        .timeline{position:relative;padding-left:28px}
+        .timeline::before{
+            content:'';position:absolute;left:7px;top:4px;bottom:4px;
+            width:2px;background:var(--border);border-radius:1px;
+        }
+        .timeline-item{position:relative;margin-bottom:28px}
+        .timeline-item:last-child{margin-bottom:0}
+        .timeline-item::before{
+            content:'';position:absolute;left:-25px;top:7px;
+            width:10px;height:10px;border-radius:50%;
+            background:var(--accent);border:2px solid var(--bg);
+            box-shadow:0 0 0 2px var(--accent);
+        }
+        .tl-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:2px}
+        .tl-school{font-weight:700;font-size:16px}
+        .tl-degree{font-size:14px;color:var(--accent);font-weight:600}
+        .tl-date{font-size:13px;color:var(--text-muted);margin-left:auto}
+        .tl-detail{font-size:14px;color:var(--text-secondary);margin-top:2px}
+
+        /* ========== Skills Grid ========== */
+        .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+        .skill-card{
+            background:var(--bg);border:1px solid var(--border);
+            border-radius:var(--radius);padding:22px 20px;
+            box-shadow:var(--shadow);transition:transform var(--transition);
+        }
+        .skill-card:hover{transform:translateY(-2px)}
+        .skill-card h4{font-size:15px;margin-bottom:10px;color:var(--accent)}
+        .skill-card p{font-size:13px;color:var(--text-secondary);line-height:1.8}
+
+        /* ========== Honors Grid ========== */
+        .honors-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+        .honor-item{
+            display:flex;align-items:baseline;gap:10px;
+            padding:10px 16px;border-left:3px solid var(--accent);
+            background:var(--bg-alt);border-radius:0 var(--radius) var(--radius) 0;
+            font-size:14px;
+        }
+        .honor-item .honor-name{font-weight:600;flex:1}
+        .honor-item .honor-meta{font-size:12px;color:var(--text-muted);white-space:nowrap}
+
+        /* ========== Contact ========== */
+        .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+        .contact-card{
+            display:flex;align-items:center;gap:12px;
+            padding:16px 20px;background:var(--bg);border:1px solid var(--border);
+            border-radius:var(--radius);font-size:14px;
+            transition:all var(--transition);
+        }
+        .contact-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+        .contact-icon{font-size:22px;flex-shrink:0}
+
+        /* ========== Footer ========== */
+        .footer{
+            text-align:center;padding:32px 24px;
+            font-size:12px;color:var(--text-muted);
+            border-top:1px solid var(--border);
+        }
+
+        /* ========== Language Transition ========== */
+        [data-lang] {transition:opacity .15s ease}
+
+        /* ========== Responsive ========== */
+        @media (max-width:768px){
+            .cover{padding:90px 20px 48px;gap:28px}
+            .cover::before{top:3%;left:3%;right:3%;bottom:3%}
+            .cover-greeting{font-size:11px;letter-spacing:3px}
+            .section{padding:48px 20px}
+            .nav-links{display:none}
+            .nav-links.open{
+                display:flex;flex-direction:column;
+                position:absolute;top:var(--nav-height);left:0;right:0;
+                background:rgba(20,20,35,.97);backdrop-filter:blur(10px);
+                padding:16px 20px;gap:4px;border-bottom:1px solid rgba(255,255,255,.1);
+                box-shadow:0 8px 20px rgba(0,0,0,.3);
+            }
+            .nav.scrolled .nav-links.open{
+                background:rgba(255,255,255,.97);
+                border-bottom:1px solid var(--border);
+                box-shadow:0 8px 20px rgba(0,0,0,.08);
+            }
+            .nav-links.open a{padding:10px 16px;border-radius:var(--radius)}
+            .nav.scrolled .nav-links.open a{color:var(--text-secondary)}
+            .mobile-menu-btn{display:block}
+            .tl-date{margin-left:0;width:100%}
+        }
+        @media print{
+            .nav,.cover,.scroll-indicator,.footer,.lang-btn,.mobile-menu-btn{display:none!important}
+            .section{padding:28px 0;break-inside:avoid}
+            body{font-size:13px;line-height:1.5}
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== Navigation ==================== -->
+<nav class="nav" id="navbar">
+    <div class="nav-inner">
+        <a href="#cover" class="nav-logo" data-zh="阿迪拉" data-en="Adila"></a>
+        <div class="nav-links" id="navLinks">
+            <a href="#about"      data-zh="关于我" data-en="About"></a>
+            <a href="#edu"        data-zh="教育" data-en="Education"></a>
+            <a href="#skills"     data-zh="技能" data-en="Skills"></a>
+            <a href="#exp"        data-zh="经历" data-en="Experience"></a>
+            <a href="#honors"     data-zh="荣誉" data-en="Honors"></a>
+            <a href="#activities" data-zh="活动" data-en="Activities"></a>
+            <a href="#contact"    data-zh="联系" data-en="Contact"></a>
+        </div>
+        <div style="display:flex;align-items:center;gap:0">
+            <button class="lang-btn" id="langToggle" onclick="toggleLang()" aria-label="Switch language">EN</button>
+            <button class="mobile-menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+        </div>
+    </div>
+</nav>
+
+<!-- ==================== Cover / Splash ==================== -->
+<section class="cover" id="cover">
+    <div class="cover-inner">
+        <p class="cover-greeting" data-zh="个人网站" data-en="Personal Website"></p>
+        <h1 class="cover-name">
+            <span data-zh="阿迪拉" data-en="Adila"></span>
+        </h1>
+        <div class="cover-divider"></div>
+        <p class="cover-title" data-zh="建筑学硕士在读" data-en="M.Arch Candidate"></p>
+        <p class="cover-sub" data-zh="西北工业大学 · 力学与交通运载工程学院" data-en="Northwestern Polytechnical University"></p>
+    </div>
+
+    <!-- Personal photos row -->
+    <div class="cover-photos">
+        <img src="个人照片 (1).jpg" alt="个人照片 1">
+        <img src="个人照片 (2).jpg" alt="个人照片 2">
+        <img src="个人照片 (3).jpg" alt="个人照片 3">
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+        <span data-zh="向下探索" data-en="Scroll Down"></span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ==================== About ==================== -->
+<section class="section section-alt" id="about">
+    <div class="container">
+        <h2 class="section-title" data-zh="关于我" data-en="About Me"></h2>
+        <p class="about-text" data-zh="西北工业大学建筑学硕士研究生在读，本科毕业于西北工业大学建筑学专业，期间赴西安建筑科技大学交换学习。具备扎实的建筑设计基础与科研能力，参与多项省级课题与设计实践项目。同时拥有丰富的自媒体运营与线上英语教学经验，擅长多任务协调与跨领域沟通。"
+           data-en="Master of Architecture candidate at Northwestern Polytechnical University (NPU), with a B.Arch from NPU and an exchange term at Xi'an University of Architecture and Technology. Solid foundation in architectural design and research, with experience in provincial-level research projects and design practice. Also experienced in social media content creation and online English teaching, skilled in multitasking and cross-disciplinary communication."></p>
+    </div>
+</section>
+
+<!-- ==================== Education ==================== -->
+<section class="section" id="edu">
+    <div class="container">
+        <h2 class="section-title" data-zh="教育经历" data-en="Education"></h2>
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school">西北工业大学</span>
+                    <span class="tl-degree" data-zh="建筑学 · 硕士" data-en="M.Arch"></span>
+                    <span class="tl-date">2025/09 — <span data-zh="至今" data-en="Present"></span></span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school">西安建筑科技大学</span>
+                    <span class="tl-degree" data-zh="建筑学 · 交换生" data-en="B.Arch (Exchange)"></span>
+                    <span class="tl-date">2022/09 — 2023/06</span>
+                </div>
+                <p class="tl-detail" data-zh="主修：透明性专题教学楼与博物馆设计、建筑构造、建筑物理、养老建筑设计原理等"
+                   data-en="Coursework: Transparency Studio (Teaching Building & Museum Design), Building Construction, Building Physics, Elderly Care Architecture Design Principles"></p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school">西北工业大学</span>
+                    <span class="tl-degree" data-zh="建筑学 · 本科" data-en="B.Arch"></span>
+                    <span class="tl-date">2020/09 — 2025/06</span>
+                </div>
+                <p class="tl-detail" data-zh="主修：平面与立体构成、建筑设备、建筑物理、建筑结构、建筑设计、居住区规划设计、城市设计等"
+                   data-en="Coursework: 2D & 3D Composition, Building Services, Building Physics, Building Structures, Architectural Design, Residential Planning & Design, Urban Design"></p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Skills ==================== -->
+<section class="section section-alt" id="skills">
+    <div class="container">
+        <h2 class="section-title" data-zh="技能与证书" data-en="Skills & Certificates"></h2>
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <h4 data-zh="🖥️ 设计软件" data-en="🖥️ Design Software"></h4>
+                <p>SketchUp · Rhinoceros 3D · Grasshopper · AutoCAD · Adobe Photoshop · PowerPoint · Office · 剪映</p>
+            </div>
+
+            <div class="skill-card">
+                <h4 data-zh="🌐 语言能力" data-en="🌐 Languages"></h4>
+                <p data-zh="雅思 6.5 · CET-6 489 · 普通话二级甲等"
+                   data-en="IELTS 6.5 · CET-6 489 · Mandarin (Level 2A)"></p>
+            </div>
+
+            <div class="skill-card">
+                <h4 data-zh="📱 教学与自媒体" data-en="📱 Teaching & Media"></h4>
+                <p data-zh="线上英语教学（18位成人学员）· 自媒体运营（100+篇内容，粉丝300+，最高播放1.4w）"
+                   data-en="Online English tutoring (18 adult learners) · Social media (100+ posts, 300+ followers, 14K peak views)"></p>
+            </div>
+
+            <div class="skill-card">
+                <h4 data-zh="📋 其他证书" data-en="📋 Other"></h4>
+                <p data-zh="驾驶证（C2）"
+                   data-en="Driver's License (C2)"></p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Experience ==================== -->
+<section class="section" id="exp">
+    <div class="container">
+        <h2 class="section-title" data-zh="项目与实践经历" data-en="Projects & Experience"></h2>
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school" data-zh="西北工业大学" data-en="NPU"></span>
+                    <span class="tl-degree" data-zh="教学助管" data-en="Teaching Assistant"></span>
+                    <span class="tl-date">2026/03 — <span data-zh="至今" data-en="Present"></span></span>
+                </div>
+                <p class="tl-detail" data-zh="协助组织学术讲座及各类学术活动，负责活动协调、场地安排及现场支持。"
+                   data-en="Assist in organizing academic lectures and events; responsible for event coordination, venue arrangement, and on-site support."></p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school" data-zh="深圳科创学院" data-en="Shenzhen InnoX Academy"></span>
+                    <span class="tl-degree" data-zh="短期科创营 · 营员" data-en="Innovation Camp · Participant"></span>
+                    <span class="tl-date">2025/02</span>
+                </div>
+                <p class="tl-detail" data-zh="学习设计思维，参与硬科技产品拆解。"
+                   data-en="Studied design thinking methodology; participated in hardware product teardown and analysis."></p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school" data-zh="新疆依燃水利设计公司" data-en="Xinjiang Yiran Hydraulic Design"></span>
+                    <span class="tl-degree" data-zh="设计助理" data-en="Design Assistant"></span>
+                    <span class="tl-date">2024/08 — 2024/11</span>
+                </div>
+                <p class="tl-detail" data-zh="参与方案讨论、图纸绘制。"
+                   data-en="Participated in design discussions and technical drawing production."></p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school" data-zh="省级大创项目" data-en="Provincial Innovation Project"></span>
+                    <span class="tl-degree" data-zh="研究助理" data-en="Research Assistant"></span>
+                    <span class="tl-date">2023/09 — 2024/10</span>
+                </div>
+                <p class="tl-detail" data-zh="教学空间热环境优化研究 — 负责数据测量与分析、图表制作及PPT总结"
+                   data-en="Research on thermal environment optimization of teaching spaces — responsible for data measurement & analysis, chart creation, and presentation."></p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school" data-zh="互联网+ 陕西赛区" data-en="Internet+ Competition (Shaanxi)"></span>
+                    <span class="tl-degree" data-zh="研究助理" data-en="Research Assistant"></span>
+                    <span class="tl-date">2023/03 — 2023/09</span>
+                </div>
+                <p class="tl-detail" data-zh="高海拔高速服务区零碳建筑 — 查阅文献、实地考察、政策分析"
+                   data-en="Zero-carbon building for high-altitude expressway service areas — literature review, field investigation, and policy analysis."></p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Honors ==================== -->
+<section class="section section-alt" id="honors">
+    <div class="container">
+        <h2 class="section-title" data-zh="荣誉奖项" data-en="Honors & Awards"></h2>
+        <div class="honors-grid">
+
+            <div class="honor-item">
+                <span class="honor-name" data-zh="院级优秀毕业设计" data-en="Outstanding Graduation Project (School-level)"></span>
+                <span class="honor-meta">2025/07</span>
+            </div>
+            <div class="honor-item">
+                <span class="honor-name" data-zh="自强不息先进个人 (校级)" data-en="Self-Improvement Role Model (University)"></span>
+                <span class="honor-meta">2024/10</span>
+            </div>
+            <div class="honor-item">
+                <span class="honor-name" data-zh="学业先进个人 (校级)" data-en="Academic Excellence Award (University)"></span>
+                <span class="honor-meta">2024/10</span>
+            </div>
+            <div class="honor-item">
+                <span class="honor-name" data-zh="国家励志奖学金 ×2" data-en="National Endeavor Scholarship ×2"></span>
+                <span class="honor-meta">2021/06 · 2024/10</span>
+            </div>
+            <div class="honor-item">
+                <span class="honor-name" data-zh="互联网+ 产业命题赛道三等奖 (省部级)" data-en="Internet+ Competition 3rd Prize (Provincial)"></span>
+                <span class="honor-meta">2023/09</span>
+            </div>
+            <div class="honor-item">
+                <span class="honor-name" data-zh="小米励志奖学金 (国家级)" data-en="Xiaomi Endeavor Scholarship (National)"></span>
+                <span class="honor-meta">2022/06</span>
+            </div>
+            <div class="honor-item">
+                <span class="honor-name" data-zh="二等学业奖学金 ×2 (校级)" data-en="Second-class Academic Scholarship ×2 (University)"></span>
+                <span class="honor-meta">2020/10 · 2024/10</span>
+            </div>
+            <div class="honor-item">
+                <span class="honor-name" data-zh="优秀学生代表 (校级)" data-en="Outstanding Student Representative (University)"></span>
+                <span class="honor-meta">2020/10</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Activities ==================== -->
+<section class="section" id="activities">
+    <div class="container">
+        <h2 class="section-title" data-zh="组织与活动经历" data-en="Leadership & Activities"></h2>
+        <div class="section-body">
+            <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school" data-zh="建筑系党支部" data-en="Architecture Dept. Party Branch"></span>
+                    <span class="tl-degree" data-zh="纪检委员" data-en="Discipline Inspection Officer"></span>
+                    <span class="tl-date">2025/09 — <span data-zh="至今" data-en="Present"></span></span>
+                </div>
+                <p class="tl-detail" data-zh="负责党费收取、活动组织、活动主持。"
+                   data-en="Responsible for membership dues collection, event organization, and event hosting."></p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school" data-zh="马克思主义学院" data-en="School of Marxism, NPU"></span>
+                    <span class="tl-degree" data-zh="教学助管" data-en="Teaching Assistant"></span>
+                    <span class="tl-date">2023/09 — 2024/06</span>
+                </div>
+                <p class="tl-detail" data-zh="协助教师准备教学资料，参与教学组织与实施，管理课程网站及学生成绩记录。"
+                   data-en="Assisted instructors with teaching materials, participated in teaching organization and delivery, managed course website and student grade records."></p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school" data-zh="九弦音礼仪队" data-en="Jiuxianyin Etiquette Team, NPU"></span>
+                    <span class="tl-degree" data-zh="副队长" data-en="Vice Captain"></span>
+                    <span class="tl-date">2020/09 — 2021/06</span>
+                </div>
+                <p class="tl-detail" data-zh="负责日常管理、招新及活动组织。"
+                   data-en="Responsible for daily management, recruitment, and event organization."></p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="tl-header">
+                    <span class="tl-school" data-zh="建筑系" data-en="Architecture Department, NPU"></span>
+                    <span class="tl-degree" data-zh="文艺委员" data-en="Arts & Culture Officer"></span>
+                    <span class="tl-date">2020/09 — 2021/06</span>
+                </div>
+                <p class="tl-detail" data-zh="策划文艺活动、舞台监督。"
+                   data-en="Planned cultural events and served as stage supervisor."></p>
+            </div>
+
+        </div>
+            <div class="section-photos">
+                <img src="activities (1).jpg" alt="活动照片 1">
+                <img src="activities (2).jpg" alt="活动照片 2">
+                <img src="activities (3).jpg" alt="活动照片 3">
+                <img src="activities (4).jpg" alt="活动照片 4">
+                <img src="activities (5).jpg" alt="活动照片 5">
+                <img src="activities (6).jpg" alt="活动照片 6">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Contact ==================== -->
+<section class="section section-alt" id="contact">
+    <div class="container">
+        <h2 class="section-title" data-zh="联系方式" data-en="Contact"></h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <span class="contact-icon">📧</span>
+                <div>
+                    <div style="font-size:11px;color:var(--text-muted)">Email</div>
+                    <div>19522497607@163.com</div>
+                </div>
+            </div>
+            <div class="contact-card">
+                <span class="contact-icon">📱</span>
+                <div>
+                    <div style="font-size:11px;color:var(--text-muted)" data-zh="电话" data-en="Phone"></div>
+                    <div>+86 19522497607</div>
+                </div>
+            </div>
+            <div class="contact-card">
+                <span class="contact-icon">📍</span>
+                <div>
+                    <div style="font-size:11px;color:var(--text-muted)" data-zh="地址" data-en="Location"></div>
+                    <div data-zh="陕西·西安" data-en="Xi'an, Shaanxi, China"></div>
+                </div>
+            </div>
+            <div class="contact-card">
+                <span class="contact-icon">🎓</span>
+                <div>
+                    <div style="font-size:11px;color:var(--text-muted)" data-zh="学校" data-en="University"></div>
+                    <div data-zh="西北工业大学" data-en="Northwestern Polytechnical University"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== Footer ==================== -->
+<footer class="footer">
+    <p>© 2026 Adila &nbsp;·&nbsp; <span data-zh="简约 · 专注 · 成长" data-en="Simplicity · Focus · Growth"></span></p>
+</footer>
+
+<!-- ==================== Scripts ==================== -->
+<script>
+    (function(){
+        // ── Language state ──
+        let currentLang = 'zh';
+
+        function applyLang(lang){
+            currentLang = lang;
+            document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + lang);
+            });
+            const btn = document.getElementById('langToggle');
+            btn.textContent = lang === 'zh' ? 'EN' : '中文';
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            document.title = lang === 'zh'
+                ? '阿迪拉 · Adila — 个人网站'
+                : 'Adila — Personal Website';
+            try{ localStorage.setItem('cv-lang', lang); }catch(e){}
+        }
+
+        window.toggleLang = function(){
+            applyLang(currentLang === 'zh' ? 'en' : 'zh');
+        };
+
+        // Restore saved language
+        try{
+            const saved = localStorage.getItem('cv-lang');
+            if(saved === 'en') applyLang('en');
+        }catch(e){}
+
+        // ── Nav: transparent → solid on scroll ──
+        const navbar = document.getElementById('navbar');
+        const cover = document.getElementById('cover');
+
+        function updateNavStyle(){
+            const coverBottom = cover.offsetHeight - 80;
+            if(window.scrollY > coverBottom){
+                navbar.classList.add('scrolled');
+            }else{
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', updateNavStyle, {passive:true});
+        updateNavStyle();
+
+        // ── Mobile menu ──
+        window.toggleMenu = function(){
+            document.getElementById('navLinks').classList.toggle('open');
+        };
+
+        document.querySelectorAll('#navLinks a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // ── Active nav link on scroll ──
+        const sections = [];
+        document.querySelectorAll('section[id]').forEach(s => sections.push(s));
+
+        const navLinks = document.querySelectorAll('#navLinks a');
+
+        function updateActiveLink(){
+            let currentId = '';
+            const offset = 120;
+            sections.forEach(sec => {
+                if(window.scrollY >= sec.offsetTop - offset){
+                    currentId = sec.id;
+                }
+            });
+            navLinks.forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveLink, {passive:true});
+        updateActiveLink();
+
+        // ── Animate elements on scroll ──
+        if('IntersectionObserver' in window){
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if(entry.isIntersecting){
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+
+            document.querySelectorAll('.timeline-item, .skill-card, .honor-item, .contact-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        }
+
+        // ── Parallax / fade effect on cover ──
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if(scrollY < cover.offsetHeight){
+                const inner = cover.querySelector('.cover-inner');
+                const photos = cover.querySelector('.cover-photos');
+                if(inner){
+                    inner.style.transform = `translateY(${scrollY * -0.12}px)`;
+                    inner.style.opacity = Math.max(0, 1 - scrollY / (cover.offsetHeight * 0.65));
+                }
+                if(photos){
+                    photos.style.transform = `translateY(${scrollY * -0.06}px)`;
+                    photos.style.opacity = Math.max(0, 1 - scrollY / (cover.offsetHeight * 0.8));
+                }
+            }
+        }, {passive:true});
+    })();
+</script>
+
+</body>
+</html>
